@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.line-scdn.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src https://script.google.com https://script.googleusercontent.com https://*.line.me https://*.line-scdn.net https://*.line-apps.com; frame-src https://*.line.me; base-uri 'none'; form-action 'none'">
+<title>LINE連携｜人吉中央ロータリークラブ</title>
+<link rel="stylesheet" href="assets/style.css?v=20261207">
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">人吉中央ロータリークラブ</div>
+  <h1>LINE連携</h1>
+  <div id="msg" class="msg" hidden></div>
+  <div id="loading" class="loading">読み込み中…</div>
+
+  <section id="linked" hidden>
+    <div class="card">
+      <div class="muted">このLINEアカウントは、次のお名前で連携済みです。</div>
+      <div class="m-title" id="linkedName"></div>
+      <div class="muted">間違っている場合は事務局にご連絡ください。</div>
+    </div>
+    <a class="btn" id="toAttendance">出欠回答へ</a>
+  </section>
+
+  <section id="form" hidden>
+    <div class="note">ご自身のお名前（フルネーム）と、事務局からお渡しした<b>招待コード</b>を入力してください。招待コードがお手元にない場合は、事務局にご連絡ください。</div>
+    <div class="card">
+      <label for="name">お名前</label>
+      <input type="text" id="name" maxlength="40" autocomplete="name" placeholder="例：人吉 太郎">
+      <label for="code">招待コード</label>
+      <input type="text" id="code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="例：ABCD2345">
+      <div class="form-actions"><button type="button" class="btn" id="find">次へ</button></div>
+    </div>
+  </section>
+
+  <section id="confirm" hidden>
+    <div class="card">
+      <div class="muted">次のお名前で連携します。よろしいですか？</div>
+      <div class="m-title" id="candName"></div>
+    </div>
+    <div class="row">
+      <button type="button" class="btn secondary" id="back">戻る</button>
+      <button type="button" class="btn" id="ok">はい、連携する</button>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <div class="card">
+      <div class="m-title" id="doneName"></div>
+      <div class="muted">LINE連携が完了しました。これから例会の出欠確認がLINEに届きます。</div>
+    </div>
+    <a class="btn" id="doneAttendance">出欠回答へ</a>
+    <button type="button" class="btn secondary" id="close">閉じる</button>
+  </section>
+  <div class="foot">人吉中央ロータリークラブ 出欠管理</div>
+</div>
+<script src="config.js?v=20261207"></script>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script src="assets/common.js?v=20261207"></script>
+<script src="assets/link.js?v=20261207"></script>
+</body>
+</html>

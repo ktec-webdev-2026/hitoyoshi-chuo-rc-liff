@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.line-scdn.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src https://script.google.com https://script.googleusercontent.com https://*.line.me https://*.line-scdn.net https://*.line-apps.com; frame-src https://*.line.me; base-uri 'none'; form-action 'none'">
+<title>事務局ダッシュボード｜人吉中央ロータリークラブ</title>
+<link rel="stylesheet" href="assets/style.css?v=20261207">
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">人吉中央ロータリークラブ</div>
+  <h1>事務局ダッシュボード</h1>
+  <div id="msg" class="msg" hidden></div>
+  <div id="loading" class="loading">読み込み中…</div>
+
+  <section id="dash" hidden>
+    <div class="kpi-row">
+      <div class="kpi"><div class="n" id="kMembers">-</div><div class="l">在籍会員</div></div>
+      <div class="kpi"><div class="n" id="kAttend">-</div><div class="l">次回の出席</div></div>
+      <div class="kpi"><div class="n" id="kNoResp">-</div><div class="l">次回の未回答</div></div>
+    </div>
+    <div class="card" id="next"></div>
+    <div id="alerts"></div>
+
+    <h2 id="rateTitle">今月の出席率</h2>
+    <div class="card" id="rates"></div>
+
+    <h2>メークアップ届の代理登録</h2>
+    <div class="card">
+      <label for="member">会員</label>
+      <select id="member"></select>
+      <label for="meeting">対象の例会（60日以内）</label>
+      <select id="meeting"></select>
+      <label for="date">メークアップした日</label>
+      <input type="date" id="date">
+      <label for="destination">参加先</label>
+      <input type="text" id="destination" maxlength="100" placeholder="例：〇〇ロータリークラブ例会">
+      <div class="form-actions"><button type="button" class="btn" id="submit">登録</button></div>
+    </div>
+
+    <h2>LINE連携の管理</h2>
+    <div class="card">
+      <div class="muted">身に覚えのない連携や、機種変更でLINEが変わった会員は、ここで解除します。解除すると新しい招待コードが発行されます。</div>
+      <div id="linked"></div>
+    </div>
+
+    <button type="button" class="btn secondary" id="reload">最新の状態に更新</button>
+    <div class="muted" id="quota"></div>
+  </section>
+  <div class="foot">人吉中央ロータリークラブ 出欠管理</div>
+</div>
+<script src="config.js?v=20261207"></script>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script src="assets/common.js?v=20261207"></script>
+<script src="assets/admin.js?v=20261207"></script>
+</body>
+</html>
